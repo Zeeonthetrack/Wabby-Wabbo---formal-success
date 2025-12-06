@@ -385,33 +385,35 @@
 ;;;198    	
 ;;;199        IcResourceInit();
 ;;;200    	filter_init(&filter);//初始化滤波器
-000004  4823              LDR      r0,|L7.148|
+000004  4824              LDR      r0,|L7.152|
 000006  f7fffffe          BL       filter_init
-;;;201    	
+;;;201    	OP_OffsetSet(OP);  
+00000a  4824              LDR      r0,|L7.156|
+00000c  f7fffffe          BL       OP_OffsetSet
 ;;;202    	PB_BIT(10)=1;
-00000a  2001              MOVS     r0,#1
-00000c  4922              LDR      r1,|L7.152|
-00000e  7288              STRB     r0,[r1,#0xa]
+000010  2001              MOVS     r0,#1
+000012  4923              LDR      r1,|L7.160|
+000014  7288              STRB     r0,[r1,#0xa]
 ;;;203    	PB_BIT(13)=1;
-000010  7348              STRB     r0,[r1,#0xd]
+000016  7348              STRB     r0,[r1,#0xd]
 ;;;204    	PB_BIT(14)=1;
-000012  7388              STRB     r0,[r1,#0xe]
+000018  7388              STRB     r0,[r1,#0xe]
 ;;;205    	PB_BIT(15)=1;
-000014  73c8              STRB     r0,[r1,#0xf]
+00001a  73c8              STRB     r0,[r1,#0xf]
 ;;;206    	
 ;;;207        while(1)
-000016  e03b              B        |L7.144|
-                  |L7.24|
+00001c  e03b              B        |L7.150|
+                  |L7.30|
 ;;;208        {
 ;;;209    		raw_adc = read_adc();  //读取ADC
-000018  f7fffffe          BL       read_adc
-00001c  4605              MOV      r5,r0
+00001e  f7fffffe          BL       read_adc
+000022  4605              MOV      r5,r0
 ;;;210    		
 ;;;211    		filtered_adc = filter_update(&filter, raw_adc);//滑动窗口滤波	
-00001e  4629              MOV      r1,r5
-000020  481c              LDR      r0,|L7.148|
-000022  f7fffffe          BL       filter_update
-000026  4604              MOV      r4,r0
+000024  4629              MOV      r1,r5
+000026  481c              LDR      r0,|L7.152|
+000028  f7fffffe          BL       filter_update
+00002c  4604              MOV      r4,r0
 ;;;212    //			  
 ;;;213    //		printf("%d,%d\n", raw_adc << 5,filtered_adc);  //4-1打印过采样值 
 ;;;214    ////	printf("%d,%d\n", raw_adc ,filtered_adc);    //4-2 打印均值
@@ -419,101 +421,102 @@
 ;;;216    		
 ;;;217    		
 ;;;218    		displayNumberOnTube(filtered_adc/10);
-000028  210a              MOVS     r1,#0xa
-00002a  4620              MOV      r0,r4
-00002c  f7fffffe          BL       __aeabi_uidivmod
-000030  4606              MOV      r6,r0
-000032  f7fffffe          BL       displayNumberOnTube
+00002e  210a              MOVS     r1,#0xa
+000030  4620              MOV      r0,r4
+000032  f7fffffe          BL       __aeabi_uidivmod
+000036  4606              MOV      r6,r0
+000038  f7fffffe          BL       displayNumberOnTube
 ;;;219    
 ;;;220    		
 ;;;221    		if(filtered_adc<500)
-000036  20ff              MOVS     r0,#0xff
-000038  30f5              ADDS     r0,r0,#0xf5
-00003a  4284              CMP      r4,r0
-00003c  d205              BCS      |L7.74|
+00003c  20ff              MOVS     r0,#0xff
+00003e  30f5              ADDS     r0,r0,#0xf5
+000040  4284              CMP      r4,r0
+000042  d205              BCS      |L7.80|
 ;;;222    		{
 ;;;223    			DBL();
-00003e  f7fffffe          BL       ||DBL||
+000044  f7fffffe          BL       ||DBL||
 ;;;224    			PB_BIT(10)=0;
-000042  2000              MOVS     r0,#0
-000044  4914              LDR      r1,|L7.152|
-000046  7288              STRB     r0,[r1,#0xa]
-000048  e01a              B        |L7.128|
-                  |L7.74|
+000048  2000              MOVS     r0,#0
+00004a  4915              LDR      r1,|L7.160|
+00004c  7288              STRB     r0,[r1,#0xa]
+00004e  e01a              B        |L7.134|
+                  |L7.80|
 ;;;225    		}
 ;;;226    		else if(filtered_adc<1500)
-00004a  4814              LDR      r0,|L7.156|
-00004c  4284              CMP      r4,r0
-00004e  d205              BCS      |L7.92|
+000050  4814              LDR      r0,|L7.164|
+000052  4284              CMP      r4,r0
+000054  d205              BCS      |L7.98|
 ;;;227    		{
 ;;;228    			DBL();
-000050  f7fffffe          BL       ||DBL||
+000056  f7fffffe          BL       ||DBL||
 ;;;229    			PB_BIT(13)=0;
-000054  2000              MOVS     r0,#0
-000056  4910              LDR      r1,|L7.152|
-000058  7348              STRB     r0,[r1,#0xd]
-00005a  e011              B        |L7.128|
-                  |L7.92|
+00005a  2000              MOVS     r0,#0
+00005c  4910              LDR      r1,|L7.160|
+00005e  7348              STRB     r0,[r1,#0xd]
+000060  e011              B        |L7.134|
+                  |L7.98|
 ;;;230    		}
 ;;;231    		else if(filtered_adc<2000)
-00005c  207d              MOVS     r0,#0x7d
-00005e  0100              LSLS     r0,r0,#4
-000060  4284              CMP      r4,r0
-000062  d205              BCS      |L7.112|
+000062  207d              MOVS     r0,#0x7d
+000064  0100              LSLS     r0,r0,#4
+000066  4284              CMP      r4,r0
+000068  d205              BCS      |L7.118|
 ;;;232    		{
 ;;;233    			DBL();
-000064  f7fffffe          BL       ||DBL||
+00006a  f7fffffe          BL       ||DBL||
 ;;;234    			PB_BIT(14)=0;
-000068  2000              MOVS     r0,#0
-00006a  490b              LDR      r1,|L7.152|
-00006c  7388              STRB     r0,[r1,#0xe]
-00006e  e007              B        |L7.128|
-                  |L7.112|
+00006e  2000              MOVS     r0,#0
+000070  490b              LDR      r1,|L7.160|
+000072  7388              STRB     r0,[r1,#0xe]
+000074  e007              B        |L7.134|
+                  |L7.118|
 ;;;235    		}
 ;;;236    		else if(filtered_adc<2500)
-000070  480b              LDR      r0,|L7.160|
-000072  4284              CMP      r4,r0
-000074  d204              BCS      |L7.128|
+000076  480c              LDR      r0,|L7.168|
+000078  4284              CMP      r4,r0
+00007a  d204              BCS      |L7.134|
 ;;;237    		{
 ;;;238    			DBL();
-000076  f7fffffe          BL       ||DBL||
+00007c  f7fffffe          BL       ||DBL||
 ;;;239    			PB_BIT(15)=0;
-00007a  2000              MOVS     r0,#0
-00007c  4906              LDR      r1,|L7.152|
-00007e  73c8              STRB     r0,[r1,#0xf]
-                  |L7.128|
+000080  2000              MOVS     r0,#0
+000082  4907              LDR      r1,|L7.160|
+000084  73c8              STRB     r0,[r1,#0xf]
+                  |L7.134|
 ;;;240    		}
 ;;;241    		
 ;;;242    		{
 ;;;243            unsigned int i;
 ;;;244            for(i = 0; i < 1000; i++);
-000080  2000              MOVS     r0,#0
-000082  e000              B        |L7.134|
-                  |L7.132|
-000084  1c40              ADDS     r0,r0,#1
-                  |L7.134|
-000086  217d              MOVS     r1,#0x7d
-000088  00c9              LSLS     r1,r1,#3
-00008a  4288              CMP      r0,r1
-00008c  d3fa              BCC      |L7.132|
+000086  2000              MOVS     r0,#0
+000088  e000              B        |L7.140|
+                  |L7.138|
+00008a  1c40              ADDS     r0,r0,#1
+                  |L7.140|
+00008c  217d              MOVS     r1,#0x7d
+00008e  00c9              LSLS     r1,r1,#3
+000090  4288              CMP      r0,r1
+000092  d3fa              BCC      |L7.138|
 ;;;245            }
-00008e  bf00              NOP      
-                  |L7.144|
-000090  e7c2              B        |L7.24|
+000094  bf00              NOP      
+                  |L7.150|
+000096  e7c2              B        |L7.30|
 ;;;246    	}
 ;;;247              
 ;;;248    }
 ;;;249    
                           ENDP
 
-000092  0000              DCW      0x0000
-                  |L7.148|
-                          DCD      filter
                   |L7.152|
-                          DCD      0x40011100
+                          DCD      filter
                   |L7.156|
-                          DCD      0x000005dc
+                          DCD      0x40022140
                   |L7.160|
+                          DCD      0x40011100
+                  |L7.164|
+                          DCD      0x000005dc
+                  |L7.168|
                           DCD      0x000009c4
 
                           AREA ||i.read_adc||, CODE, READONLY, ALIGN=2

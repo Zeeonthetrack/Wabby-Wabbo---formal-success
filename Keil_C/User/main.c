@@ -198,7 +198,7 @@ int main(void)
 	
     IcResourceInit();
 	filter_init(&filter);//初始化滤波器
-	
+	OP_OffsetSet(OP);  
 	PB_BIT(10)=1;
 	PB_BIT(13)=1;
 	PB_BIT(14)=1;

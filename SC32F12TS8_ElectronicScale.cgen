@@ -4,7 +4,7 @@ Project.Path=D:\Desktop\SC32F12TS8_OP+ADC
 Project.KeilPath=D:\Desktop\SC32F12TS8_OP+ADC\Keil_C\
 Project.CurrentPath=D:\Desktop\SC32F12TS8_OP+ADC\SC32F12TS8_ElectronicScale.cgen
 Project.CreationTime=20251128122643
-Project.ModificationTime=20251128122643
+Project.ModificationTime=20251202215517
 Project.Version=EasyCodeCube 3.6.0
 Project.IsBootloaderProject=false
 Project.ProjectMode=DEFAULT
@@ -19,7 +19,7 @@ Project.IsUnifiedVersionProject=True
 [WindowStyleSet]
 [WindowStyle]
 Name=CodeBrowser
-Style=DockRight
+Style=Unknown
 IscodebrowserwndFullScreen=false
 [/WindowStyle]
 [WindowStyle]
@@ -28,7 +28,7 @@ Style=Document
 [/WindowStyle]
 [WindowStyle]
 Name=Designer
-Style=Document
+Style=Unknown
 [/WindowStyle]
 [WindowStyle]
 Name=Watch
@@ -94,6 +94,25 @@ NVIC的RCC中断设置=0
 计数值=[16000]
 NVIC的SYSTICK中断设置=0
 SYSTICK使能=True
+[/Configure][/Peripheral]
+[Peripheral]UART2[Index]8[/Index]
+[Configure]主频(APB1)=[32000000]
+BaudRate=[115200]
+通信模式=-1
+总中断使能=True
+发送中断使能=True
+接收中断使能=True
+同步间隔段中断使能=True
+LIN从机报头错误中断使能=True
+波特率同步完成中断使能=True
+NVIC的UART0_2_4中断设置=-1
+UART2发送/接收设置=-1
+LIN模式设置=-1
+间隔段生成位长度=-1
+LIN 断路检测长度=-1
+波特率自动重同步使能=-1
+中断清理标志位=True
+串口打印=False
 [/Configure][/Peripheral]
 [Peripheral]UART5[Index]11[/Index]
 [Configure]主频(APB0)=[32000000]
@@ -180,8 +199,8 @@ radioButton_CLOCK_HXT=False
 radioButton_CLOCK_HIRC=True
 radioButton_CLOCK_LIRC=False
 radioButton_CLOCK_PPLR=False
-[/RCCClockConfiguration]
 
+[/RCCClockConfiguration]
 [BurningAndSimulationConfig]
 CommunicationProtocol=SCLink
 RunToFirstAddrl=False

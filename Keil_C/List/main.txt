@@ -380,8 +380,8 @@
 ;;;194    int main(void)
 000000  f7fffffe          BL       IcResourceInit
 ;;;195    {
-;;;196    		uint16_t raw_adc;
-;;;197    		uint32_t filtered_adc;
+;;;196    	uint16_t raw_adc;
+;;;197    	uint32_t filtered_adc;
 ;;;198    	
 ;;;199        IcResourceInit();
 ;;;200    	filter_init(&filter);//初始化滤波器
@@ -403,89 +403,90 @@
 000016  e03b              B        |L7.144|
                   |L7.24|
 ;;;208        {
-;;;209    					raw_adc = read_adc();  //读取ADC
+;;;209    		raw_adc = read_adc();  //读取ADC
 000018  f7fffffe          BL       read_adc
 00001c  4605              MOV      r5,r0
-;;;210    				  filtered_adc = filter_update(&filter, raw_adc);//滑动窗口滤波	
+;;;210    		
+;;;211    		filtered_adc = filter_update(&filter, raw_adc);//滑动窗口滤波	
 00001e  4629              MOV      r1,r5
 000020  481c              LDR      r0,|L7.148|
 000022  f7fffffe          BL       filter_update
 000026  4604              MOV      r4,r0
-;;;211    //			  
-;;;212    //					printf("%d,%d\n", raw_adc << 5,filtered_adc);  //4-1打印过采样值 
-;;;213    ////			    printf("%d,%d\n", raw_adc ,filtered_adc);    //4-2 打印均值
-;;;214    		
+;;;212    //			  
+;;;213    //		printf("%d,%d\n", raw_adc << 5,filtered_adc);  //4-1打印过采样值 
+;;;214    ////	printf("%d,%d\n", raw_adc ,filtered_adc);    //4-2 打印均值
 ;;;215    		
 ;;;216    		
-;;;217    		displayNumberOnTube(filtered_adc/10);
+;;;217    		
+;;;218    		displayNumberOnTube(filtered_adc/10);
 000028  210a              MOVS     r1,#0xa
 00002a  4620              MOV      r0,r4
 00002c  f7fffffe          BL       __aeabi_uidivmod
 000030  4606              MOV      r6,r0
 000032  f7fffffe          BL       displayNumberOnTube
-;;;218    
-;;;219    		
-;;;220    		if(filtered_adc<500)
+;;;219    
+;;;220    		
+;;;221    		if(filtered_adc<500)
 000036  20ff              MOVS     r0,#0xff
 000038  30f5              ADDS     r0,r0,#0xf5
 00003a  4284              CMP      r4,r0
 00003c  d205              BCS      |L7.74|
-;;;221    		{
-;;;222    			DBL();
+;;;222    		{
+;;;223    			DBL();
 00003e  f7fffffe          BL       ||DBL||
-;;;223    			PB_BIT(10)=0;
+;;;224    			PB_BIT(10)=0;
 000042  2000              MOVS     r0,#0
 000044  4914              LDR      r1,|L7.152|
 000046  7288              STRB     r0,[r1,#0xa]
 000048  e01a              B        |L7.128|
                   |L7.74|
-;;;224    		}
-;;;225    		else if(filtered_adc<1500)
+;;;225    		}
+;;;226    		else if(filtered_adc<1500)
 00004a  4814              LDR      r0,|L7.156|
 00004c  4284              CMP      r4,r0
 00004e  d205              BCS      |L7.92|
-;;;226    		{
-;;;227    			DBL();
+;;;227    		{
+;;;228    			DBL();
 000050  f7fffffe          BL       ||DBL||
-;;;228    			PB_BIT(13)=0;
+;;;229    			PB_BIT(13)=0;
 000054  2000              MOVS     r0,#0
 000056  4910              LDR      r1,|L7.152|
 000058  7348              STRB     r0,[r1,#0xd]
 00005a  e011              B        |L7.128|
                   |L7.92|
-;;;229    		}
-;;;230    		else if(filtered_adc<2000)
+;;;230    		}
+;;;231    		else if(filtered_adc<2000)
 00005c  207d              MOVS     r0,#0x7d
 00005e  0100              LSLS     r0,r0,#4
 000060  4284              CMP      r4,r0
 000062  d205              BCS      |L7.112|
-;;;231    		{
-;;;232    			DBL();
+;;;232    		{
+;;;233    			DBL();
 000064  f7fffffe          BL       ||DBL||
-;;;233    			PB_BIT(14)=0;
+;;;234    			PB_BIT(14)=0;
 000068  2000              MOVS     r0,#0
 00006a  490b              LDR      r1,|L7.152|
 00006c  7388              STRB     r0,[r1,#0xe]
 00006e  e007              B        |L7.128|
                   |L7.112|
-;;;234    		}
-;;;235    		else if(filtered_adc<2500)
+;;;235    		}
+;;;236    		else if(filtered_adc<2500)
 000070  480b              LDR      r0,|L7.160|
 000072  4284              CMP      r4,r0
 000074  d204              BCS      |L7.128|
-;;;236    		{
-;;;237    			DBL();
+;;;237    		{
+;;;238    			DBL();
 000076  f7fffffe          BL       ||DBL||
-;;;238    			PB_BIT(15)=0;
+;;;239    			PB_BIT(15)=0;
 00007a  2000              MOVS     r0,#0
 00007c  4906              LDR      r1,|L7.152|
 00007e  73c8              STRB     r0,[r1,#0xf]
                   |L7.128|
-;;;239    		}
-;;;240    		
-;;;241    		{
-;;;242            unsigned int i;
-;;;243            for(i = 0; i < 1000; i++);
+;;;240    		}
+;;;241    		
+;;;242    		{
+;;;243            unsigned int i;
+;;;244            for(i = 0; i < 1000; i++);
 000080  2000              MOVS     r0,#0
 000082  e000              B        |L7.134|
                   |L7.132|
@@ -495,14 +496,14 @@
 000088  00c9              LSLS     r1,r1,#3
 00008a  4288              CMP      r0,r1
 00008c  d3fa              BCC      |L7.132|
-;;;244            }
+;;;245            }
 00008e  bf00              NOP      
                   |L7.144|
 000090  e7c2              B        |L7.24|
-;;;245    	}
-;;;246              
-;;;247    }
-;;;248    
+;;;246    	}
+;;;247              
+;;;248    }
+;;;249    
                           ENDP
 
 000092  0000              DCW      0x0000
